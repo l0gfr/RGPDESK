@@ -11,6 +11,12 @@ packageManagerStrictVersion: true
 strictDepBuilds: true
 
 overrides:
+  # Keep the MCP test client on the fixed cross-spawn 7.x line.
+  "@modelcontextprotocol/client@2.3.0>cross-spawn": "7.1.2"
+  # SVGO and its selector engine still declare css-what 7.x. Use the fixed
+  # 8.1 release under the project's supported Node 22 runtime.
+  "css-select@6.0.0>css-what": "8.1.0"
+  "svgo@4.1.0>css-what": "8.1.0"
   "@sveltejs/vite-plugin-svelte@7.3.1>deepmerge": "-"
   "@types/hast": "3.0.4"
   "@xmldom/xmldom": "0.9.12"
