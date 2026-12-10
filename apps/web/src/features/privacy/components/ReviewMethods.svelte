@@ -7,9 +7,9 @@
   const example = { ...createDataFlow("00000000-0000-4000-8000-000000000001"), source: knowledge("Candidats fictifs"), destination: knowledge("Outil de recrutement fictif"), operation: knowledge("Collecte des candidatures"), data: knowledge("Coordonnées et CV"), channel: knowledge("Formulaire de candidature fictif") };
 </script>
 <section id="atelier-dpo" class="method-library" aria-labelledby="method-library-title">
-  <header class="method-library-heading"><Pictogram kind="analysis" /><div><p class="eyebrow">L’atelier du DPO</p><h2 id="method-library-title">Passer des réponses à l’analyse.</h2><p>Un entretien fait apparaître des faits, des doutes et parfois des contradictions. Ces trames vous aident à les examiner sans transformer une case remplie en conclusion juridique.</p></div></header>
+  <header class="method-library-heading"><Pictogram kind="analysis" /><div><h2 id="method-library-title">Méthodes d’analyse</h2><p>Retrouvez les questions, les justificatifs à rechercher et les sources de chaque méthode.</p></div></header>
   <p class="method-caption">{REVIEW_EDITION}. Les questions sont proposées par RGPDESK. Les références distinguent le texte du règlement des repères méthodologiques.</p>
-  <details class="method-guide-chapter" open><summary><span>01</span>Examiner les exigences RGPD</summary>
+  <details class="method-guide-chapter"><summary><span>01</span>Examiner les exigences RGPD</summary>
     <p>Dans l’application, ouvrez <strong>Analyse</strong>, choisissez une activité puis <strong>Travailler l’analyse</strong>. Décrivez les opérations et les habilitations avant d’examiner chaque question.</p>
     <div class="argument-route"><span>Faits</span><span>Preuves</span><span>Objections</span><span>Appréciation</span><span>Suites</span></div>
     <ol class="method-reference-list">{#each ANALYSIS_METHOD as question}<li><h3>{question.title}</h3><p>{question.question}</p><p class="help"><strong>Éléments à rechercher.</strong> {question.evidence}</p><a href={question.source} target="_blank" rel="noopener noreferrer">{question.reference}</a><small>{question.nature}</small>{#if question.id === "lawfulness"}<LegitimateInterestGuide />{/if}</li>{/each}</ol>

@@ -24,7 +24,7 @@ test("saved dossiers and unchanged or reverted activities leave freely", async (
   await button(page, "Lire l’AIPD d’exemple").click();
   await button(page, "Sauvegarde").click();
   await expect(prompt(page)).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Sauvegarder votre travail.", exact: true })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Sauvegarde", exact: true })).toBeFocused();
 });
 
 test("dirty search navigation keeps the draft on Escape and discards only after explicit choice", async ({ page, context }) => {
@@ -36,7 +36,7 @@ test("dirty search navigation keeps the draft on Escape and discards only after 
   const requests: string[] = []; page.on("request", (request) => requests.push(request.url()));
   await context.setOffline(true);
   await button(page, "Rechercher dans le coffre").click();
-  const search = page.getByRole("dialog", { name: "Retrouvez une information.", exact: true });
+  const search = page.getByRole("dialog", { name: "Rechercher dans le coffre", exact: true });
   await expect(search).toBeVisible();
   await page.getByRole("searchbox").fill("DR-01");
   await button(page, "Ouvrir Demande d’accès DR-01 · fictive").click();
@@ -49,7 +49,7 @@ test("dirty search navigation keeps the draft on Escape and discards only after 
   await expect(page.getByLabel("Nom de l’activité", { exact: true })).toHaveValue("FICTIONAL UNSAVED NAVIGATION");
   await button(page, "Dossiers DPO").click();
   await button(page, "Quitter sans enregistrer").click();
-  await expect(page.getByRole("heading", { name: "Les dossiers de votre mission.", exact: true })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Dossiers DPO", exact: true })).toBeFocused();
   await button(page, "Registre").click();
   await button(page, "Modifier Recrutement · exemple fictif").click();
   await expect(page.getByLabel("Nom de l’activité", { exact: true })).toHaveValue("Recrutement · exemple fictif");
@@ -103,7 +103,7 @@ test("automatic locking destroys the pending destination and modal without reviv
   await expect(prompt(page)).toHaveCount(0);
   await expect(button(page, "Explorer la démo")).toBeEnabled();
   await page.keyboard.press("Escape"); await button(page, "Explorer la démo").click();
-  await expect(page.getByRole("heading", { name: "Prenez la place du DPO.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explorer le dossier Maison Sillage", exact: true })).toBeVisible();
   await expect(page.getByText("Fictional forgotten draft", { exact: true })).toHaveCount(0);
 });
 

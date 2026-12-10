@@ -23,10 +23,10 @@
   }
 </script>
 <div class="flow-editor" bind:this={root}>
-  <div class="section-heading"><div><p class="eyebrow">Origine · opération · destination</p><h3>Suivez le parcours des données.</h3></div><button type="button" disabled={flows.length >= 20} onclick={addFlow}><Icon name="plus" />{groupId ? "Ajouter un parcours" : "Ajouter un flux"}</button></div>
-  <p>Choisissez les personnes, intervenants et outils déjà recensés. Leurs noms restent liés à l’inventaire. Décrivez uniquement le mouvement que vous connaissez.</p>
+  <div class="section-heading"><div><h3>Parcours des données</h3></div><button type="button" disabled={flows.length >= 20} onclick={addFlow}><Icon name="plus" />{groupId ? "Ajouter un parcours" : "Ajouter un flux"}</button></div>
+  <p>Choisissez l’origine, la destination et les opérations, en réutilisant les éléments déjà recensés.</p>
   {#if result}<p class="notice" role="status">{result}</p>{/if}
-  {#if !flows.some(f => !groupId || f.dataGroupIds?.includes(groupId))}<div class="flow-empty"><Icon name="flows" size={40} /><h3>Commencez par un mouvement concret.</h3><p>Par exemple : des candidats transmettent leurs CV à l’équipe de recrutement par un formulaire. Ce flux est un exemple, à décrire selon votre situation.</p></div>{/if}
+  {#if !flows.some(f => !groupId || f.dataGroupIds?.includes(groupId))}<div class="flow-empty"><Icon name="flows" size={40} /><h3>Aucun flux décrit</h3><p>Exemple : les candidats transmettent leur CV à l’équipe de recrutement par formulaire.</p></div>{/if}
   {#each flows as flow, index (flow.id)}
     {#if !groupId || flow.dataGroupIds?.includes(groupId)}
     {@const resolved = resolveFlow(flow, activity, workspace)}

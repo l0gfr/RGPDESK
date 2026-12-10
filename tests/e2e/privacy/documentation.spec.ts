@@ -27,7 +27,7 @@ test("guide is readable without JavaScript and every local link and chapter reso
   try {
     const page = await context.newPage();
     await page.goto("/app/privacy/guide/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Menez l’entretien.");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Utiliser RGPDESK");
     const chapters = page.getByRole("navigation", { name: "Sommaire du guide" }).getByRole("link");
     await expect(chapters).toHaveCount(22);
     await expect(chapters.filter({ hasText: "Partir des faits et des droits dans une analyse d’impact" })).toHaveCount(1);
@@ -80,10 +80,17 @@ test("guide is readable without JavaScript and every local link and chapter reso
 test("entry explains the product, keeps the guide separate from an open vault and fits small screens", async ({ page }) => {
   await page.goto("/app/privacy/");
   await expect(page.locator('[data-rgpdesk-ready="true"]')).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Voyez vos données.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Registres et analyses");
   const guide = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: "Guide", exact: false });
   await expect(guide).toHaveAttribute("target", "_blank");
   await expect(guide).toHaveAttribute("rel", /noopener/);
+  await page.getByRole("link", { name: "Ouvrir un coffre", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Reprendre votre travail", exact: true })).toBeInViewport();
+  const limits = page.locator(".limits details");
+  await expect(limits).not.toHaveAttribute("open", "");
+  await limits.locator("summary").press("Enter");
+  await expect(limits).toHaveAttribute("open", "");
+  await expect(limits).toContainText("1 minute en arrière-plan");
   await page.getByRole("link", { name: "Commencer mon registre" }).click();
   await expect(page.getByRole("heading", { name: "Créer le registre de mon organisation" })).toBeInViewport();
   for (const width of [320, 390, 768, 1440]) {
@@ -119,7 +126,7 @@ test("FAQ works without JavaScript and the mobile navigation stays local", async
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page.locator('a[href="/app/privacy/soutenir/"]')).toHaveCount(0);
     await page.getByRole("navigation", { name: "Navigation mobile" }).getByRole("link", { name: /Guide/ }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Menez l’entretien.");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Utiliser RGPDESK");
     await expect(page.locator('a[href*="stripe.com"], script, iframe, form')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(new Set(origins)).toEqual(new Set([new URL(baseURL!).origin]));

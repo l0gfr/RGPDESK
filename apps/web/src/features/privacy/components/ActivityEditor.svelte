@@ -78,19 +78,19 @@
     <fieldset disabled={busy}>
       {#if section === "interview"}<InterviewSteps bind:draft bind:documentIds bind:step {workspace} />
       {:else if section === "evidence"}
-        <div class="method-intro"><p class="eyebrow">Une référence, plusieurs activités</p><h3>Relier les justificatifs déjà recensés.</h3><p>Sélectionnez les documents qui concernent cette activité. Leur titre, leur version et leur emplacement restent dans la bibliothèque commune de ce coffre ; vous ne les ressaisissez pas.</p></div>
+        <div class="method-intro"><h3>Justificatifs liés à cette fiche</h3><p>Sélectionnez les documents concernés. Leurs références sont réutilisées depuis la bibliothèque du coffre.</p></div>
         <fieldset class="choices evidence-picker"><legend>Références de ce coffre</legend>
           {#each workspace.documents as doc (doc.id)}<label><input type="checkbox" checked={documentIds.includes(doc.id)} onchange={(e) => documentIds = e.currentTarget.checked ? [...documentIds, doc.id] : documentIds.filter((id) => id !== doc.id)} /><span><strong>{doc.title}</strong><small>{doc.version ? `Version ${doc.version}` : "Version à préciser"} · {doc.scope}</small><small>{doc.internalRef || "Emplacement à renseigner"}</small></span></label>{/each}
           {#if !workspace.documents.length}<p>Aucune référence dans ce coffre. Enregistrez la fiche, puis utilisez « Référencer un document pour cette activité ».</p>{/if}
         </fieldset>
         <p class="help">Relier une référence ne valide pas son contenu. Détacher une référence conserve le document et les anciennes revues ; ses liens aux finalités de cette activité sont aussi retirés. Les modifications ne prennent effet qu’à l’enregistrement de la fiche.</p>
       {:else if section === "analysis"}
-        <div class="method-intro"><p class="eyebrow">Faits · arguments · appréciation · suites</p><h3>Examiner les exigences RGPD de cette activité.</h3><p>Travaillez à partir d’une finalité et des opérations réellement décrites. Notez les réserves et les avis à obtenir. Les notes sont internes au dossier ; leur saisie ne vaut pas validation.</p></div>
+        <div class="method-intro"><h3>Analyse RGPD du traitement</h3><p>Pour chaque question, consignez les faits, les justificatifs et votre appréciation. Ces notes restent internes.</p></div>
         <KnowledgeField label="Opérations détaillées du traitement" bind:value={draft.analysis.operations} hint="Décrivez la collecte, l’enregistrement, les consultations, les calculs ou rapprochements, les transmissions, l’archivage et l’effacement, selon le fonctionnement réel." />
         <KnowledgeField label="Personnes habilitées et droits d’accès" bind:value={draft.analysis.access} hint="Décrivez les rôles, équipes ou organismes autorisés, leurs droits de lecture, modification, extraction ou suppression et le circuit d’autorisation. Pas de liste nominative." />
         <InventoryContext activities={[draft]} /><DataGroupsTable activity={draft} inventory={workspace} />
         <ReviewNotebook documents={workspace.documents.filter((d) => documentIds.includes(d.id))} bind:notes={draft.analysis.notes} questions={ANALYSIS_METHOD} guide="rgpd" prefix="Analyse" legitimateInterest={draft.role === "controller"} />
-        <p class="help">Cette analyse accompagne le registre. La nécessité et la proportionnalité de l’AIPD se travaillent dans son atelier distinct. Référence : <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=fr" target="_blank" rel="noopener noreferrer">RGPD, articles 5, 6, 24, 25 et 32</a>. Après enregistrement, consignez les décisions et affectez les correctifs dans Actions & décisions.</p>
+        <p class="help">Pour la nécessité et la proportionnalité, ouvrez le dossier AIPD. Référence : <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=fr" target="_blank" rel="noopener noreferrer">RGPD, articles 5, 6, 24, 25 et 32</a>. Après enregistrement, consignez les décisions et affectez les correctifs dans Actions & décisions.</p>
       {:else if section === "flows"}<FlowEditor bind:activity={draft} {workspace} bind:flows={draft.flows} />
       {:else}
       {#if whole || step === 0}<div class="grid-two">
@@ -102,14 +102,14 @@
       {#if whole || step === 1}
       {#if draft.role === "controller"}
         <h3>Les sous-finalités de cet ensemble</h3>
-        <p class="help">Le titre de la fiche décrit la finalité principale. Précisez ici les usages distincts ; vous y relierez les groupes D1, D2… à l’étape suivante.</p>
+        <p class="help">Précisez les usages de chaque sous-finalité ; vous y relierez les données à l’étape suivante.</p>
         {#each draft.purposes as purpose, index (purpose.id)}
           <div class="subpanel">
             <h4>Sous-finalité {index + 1}</h4>
             <KnowledgeField label={`Sous-finalité ${index + 1}`} bind:value={purpose.description} reuse="purpose" hint={fieldHints.purpose} />
           </div>
         {/each}
-        {#if draft.purposes.length === 0}<p class="empty">Commencez par un objectif concret : à quoi servent ces données dans cette activité ? Ajoutez une finalité pour le décrire.</p>{/if}
+        {#if draft.purposes.length === 0}<p class="empty">Ajoutez une finalité pour décrire à quoi servent les données.</p>{/if}
         <button type="button" class="secondary" disabled={draft.purposes.length >= 20} onclick={() => { if (draft.role === "controller") draft.purposes = [...draft.purposes, createPurpose(crypto.randomUUID())]; }}>Ajouter une finalité</button>
       {:else}
         <h3>Opérations réalisées pour les clients responsables</h3>

@@ -8,7 +8,7 @@ async function createMission(page: Page) {
   await page.getByLabel("Confirmer la phrase secrète", { exact: true }).fill("Fictional mission passphrase 2026!");
   await page.getByLabel("Je comprends qu’une phrase perdue").check();
   await page.getByRole("button", { name: "Créer le coffre chiffré", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Votre mission, étape par étape.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ma mission");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 }
 

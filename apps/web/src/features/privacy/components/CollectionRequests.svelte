@@ -30,7 +30,7 @@
   }
 </script>
 <section class="panel collection-requests">
-  <div class="section-heading"><div><p class="eyebrow">Le fil de vos échanges</p><h2>Une demande. Des réponses retrouvées.</h2></div><Icon name="interview" size={32}/></div>
+  <div class="section-heading"><div><h2>Demandes aux interlocuteurs métier</h2></div><Icon name="interview" size={32}/></div>
   <p>Préparez les questions, gardez les réponses et choisissez les faits à reprendre dans le registre. Rien n’est envoyé depuis RGPDESK.</p>
   {#if !requestId}<RequestBrief bind:this={brief} {workspace} {busy} {onSave}/>{/if}
   {#if !(workspace.collections?.length)}<p class="empty">Votre première demande apparaîtra ici après « Conserver le suivi dans le coffre ».</p>{/if}

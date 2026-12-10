@@ -11,7 +11,7 @@ async function create(page: Page, name: string, phrase: string) {
   await page.getByLabel("Confirmer la phrase secrète", { exact: true }).fill(phrase);
   await page.getByLabel("Je comprends qu’une phrase perdue").check();
   await nav(page, "Créer le coffre chiffré");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Votre mission, étape par étape.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ma mission");
 }
 
 test("search stays offline and volatile, opens the exact activity and clears when locked", async ({ page, context }) => {

@@ -2,11 +2,11 @@ import { PrivacyError } from "@rgpdesk/privacy-core";
 
 export const fr = {
   welcome: {
-    eyebrow: "Le bureau de travail du DPO",
-    title: "Voyez vos données.",
-    subtitle: "Éclairez vos choix.",
+    eyebrow: "RGPDESK · Outils pour les DPO",
+    title: "Registres et analyses",
+    subtitle: "RGPD",
     ending: "",
-    description: "Le bureau de travail du DPO : du premier entretien au registre, des flux déclarés aux décisions argumentées. Vos sources, vos réserves et vos prochaines actions, dans un coffre qui reste chez vous.",
+    description: "Décrivez les traitements, analysez les risques et préparez vos rapports. Vos dossiers restent chiffrés dans ce navigateur.",
     start: "Commencer mon registre",
     guide: "Lire le guide",
   },

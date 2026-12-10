@@ -6,7 +6,7 @@ const phrase = "Fictional practice backup phrase 2026!";
 async function ready(page: Page) { await page.goto("/app/privacy/"); await expect(page.locator('[data-rgpdesk-ready="true"]')).toBeVisible(); }
 async function demo(page: Page) {
   await page.getByRole("button", { name: "Explorer la démo", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Prenez la place du DPO.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explorer le dossier Maison Sillage", exact: true })).toBeVisible();
 }
 async function nav(page: Page, name: string) { await page.getByRole("button", { name, exact: true }).click(); }
 async function stored(page: Page) {
@@ -53,7 +53,7 @@ test("guided practice exposes populated register, flows, PIA history and every p
   }
   await nav(page, "Commencer par le registre"); await expect(page.locator(".activity-records > li")).toHaveCount(4);
   await page.getByRole("complementary", { name: "Repère de démonstration", exact: true }).getByRole("button", { name: "Continuer : Suivre les données", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Votre carte des flux.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cartographie des flux", exact: true })).toBeVisible();
   await nav(page, "AIPD / PIA"); await nav(page, "Lire l’AIPD d’exemple");
   const reader = page.getByRole("article", { name: "Dossier AIPD en lecture" });
   await expect(reader).toBeVisible();
@@ -158,7 +158,7 @@ test("demo opens the filled example and keeps guidance without losing an unfinis
   await nav(page, "Annuler l’édition");
   await expect(page.getByRole("button", { name: "Modifier Fictional unsaved badge project" })).toHaveCount(0);
   await guide.getByRole("button", { name: "Continuer : Suivre les données" }).click();
-  await expect(page.getByRole("heading", { name: "Votre carte des flux." })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Cartographie des flux" })).toBeFocused();
 });
 
 

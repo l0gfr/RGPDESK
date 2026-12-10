@@ -3,13 +3,13 @@ import { createHash } from "node:crypto";
 
 test("a shared demo anchor opens its section, back and forward work, and a pending edit survives a cancelled history move", async ({ page }) => {
   await page.goto("/app/privacy/#demo/registre");
-  await expect(page.getByRole("heading", {name:"Votre registre RGPD.",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Registre RGPD",exact:true})).toBeVisible();
   await page.getByRole("button", {name:"Analyse",exact:true}).click();
   await expect(page).toHaveURL(/#demo\/analyse$/);
   await page.goBack();
-  await expect(page.getByRole("heading", {name:"Votre registre RGPD.",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Registre RGPD",exact:true})).toBeVisible();
   await page.goForward();
-  await expect(page.getByRole("heading", {name:"Votre analyse, point par point.",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Analyse RGPD",exact:true})).toBeVisible();
   await page.getByRole("button", {name:"Registre",exact:true}).click();
   await page.getByRole("button", {name:"Modifier Recrutement · exemple fictif",exact:true}).click();
   await page.getByLabel("Nom de l’activité",{exact:true}).fill("FICTIONAL UNSAVED LINK");
@@ -41,7 +41,7 @@ test("a private section link requires an explicit vault and does not create or s
   await page.getByLabel("Je comprends qu’une phrase perdue").check();
   await page.getByRole("button",{name:"Créer le coffre chiffré",exact:true}).click();
   try {
-    await expect(page.getByRole("heading", {name:"Votre registre RGPD.",exact:true})).toBeVisible();
+    await expect(page.getByRole("heading", {name:"Registre RGPD",exact:true})).toBeVisible();
   } catch (cause) {
     // Structural diagnostics only: never log field values, vault contents or identifiers.
     const state = await page.evaluate(() => ({
@@ -66,7 +66,7 @@ test("a private section link requires an explicit vault and does not create or s
   await page.locator("#client-vaults .records > li").first().getByRole("button").click();
   await page.getByLabel("Phrase secrète du coffre",{exact:true}).fill("Fictional anchor phrase 2026!");
   await page.getByRole("button",{name:"Déverrouiller",exact:true}).click();
-  await expect(page.getByRole("heading",{name:"Votre registre RGPD.",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Registre RGPD",exact:true})).toBeVisible();
   await expect(page).toHaveURL(/#registre$/);
 });
 

@@ -11,7 +11,7 @@
   async function save(){if(!confirmed)return;try{await onSave(citeEvidence(workspace,documentId,$state.snapshot(keys),locator,meaning,workspace.revision,new Date().toISOString()));}catch{error='Liens non enregistrés. Vérifiez le passage, les questions choisies et les citations déjà présentes.';}}
 </script>
 <form class="subpanel evidence-linker" onsubmit={e=>{e.preventDefault();void save();}} oninput={()=>confirmed=false}><fieldset disabled={busy||!doc}>
-  <h3 data-draft-heading><Icon name="evidence"/> Une référence, plusieurs arguments</h3><p><strong>{doc?.documentCode} · {doc?.title}</strong> · version {doc?.version||'à préciser'}</p>
+  <h3 data-draft-heading><Icon name="evidence"/> Citer ce document</h3><p><strong>{doc?.documentCode} · {doc?.title}</strong> · version {doc?.version||'à préciser'}</p>
   <p>Choisissez les questions auxquelles ce passage répond. Les activités associées seront reliées à la même référence, sans recopier la pièce ni changer vos appréciations.</p>
   <label class="field">Filtrer les questions par activité<select aria-label="Filtrer les questions par activité" bind:value={filter}><option value="">Toutes les activités</option>{#each workspace.activities as a}<option value={a.id}>{a.title}</option>{/each}</select></label>
   <fieldset class="choices"><legend>Questions à relier (20 maximum)</legend>{#each targets as t}<label><input type="checkbox" checked={keys.includes(t.key)} disabled={!keys.includes(t.key)&&keys.length>=20} onchange={e=>{confirmed=false;keys=e.currentTarget.checked?[...keys,t.key]:keys.filter(k=>k!==t.key);}}/>{t.title}</label>{/each}</fieldset>

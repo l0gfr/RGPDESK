@@ -15,8 +15,8 @@
   }
 </script>
 <section class="panel" aria-label="Restitution AIPD">
-  <div class="section-heading"><div><p class="eyebrow">Du dossier de travail au destinataire</p><h2>Une AIPD que l’on peut remettre.</h2></div><span class="icon-tile"><Icon name="delivery" size={28} /></span></div>
-  <p>Choisissez une étude ou une revue conservée, sélectionnez les rubriques puis relisez chaque valeur. Vous obtenez un rapport HTML autonome ou un PDF via la boîte d’impression de votre navigateur.</p>
+  <div class="section-heading"><div><h2>Choisir le contenu de l’AIPD</h2></div><span class="icon-tile"><Icon name="delivery" size={28} /></span></div>
+  <p>Choisissez l’étude, les rubriques et le destinataire. Relisez le rapport avant l’export HTML ou PDF.</p>
   {#if error}<p class="notice error" role="alert">{error}</p>{/if}
   {#if !prepared}<form onsubmit={(e) => { e.preventDefault(); prepare(); }}><fieldset disabled={busy}>
     <label class="field">Étude à restituer<select bind:value={options.piaId} onchange={() => { options.reviewId = null; options.sections = []; }}><option value="">Choisir une étude</option>{#each workspace.impactAssessments.filter(p => p.scope !== "risks") as p}<option value={p.id}>{workspace.activities.find((a) => a.id === p.activityId)?.title}</option>{/each}</select></label>
@@ -40,4 +40,4 @@
     </section>
   {/if}
 </section>
-<section class="panel"><p class="eyebrow">Restitutions conservées dans le coffre</p><h2>Retrouver ce qui a été préparé.</h2><p>Le contenu conservé ne suit pas les modifications ultérieures de l’étude. Préparer un fichier ne prouve ni son envoi ni sa réception. Huit restitutions maximum ; elles comptent dans la limite globale du coffre.</p><ul class="records">{#each workspace.piaPublications as p}<li><div class="grow"><strong>{p.recipient}</strong><p>{p.createdAt} · {p.sourceLabel}</p></div><button class="secondary" disabled={busy} onclick={() => onDownload(p.id)}>Télécharger cette AIPD</button><button class="secondary" disabled={busy} onclick={() => onDownload(p.id, "pdf")}><Icon name="print" />Exporter en PDF</button></li>{/each}</ul></section>
+<section class="panel"><h2>Exports AIPD conservés</h2><p>Le contenu conservé ne suit pas les modifications ultérieures de l’étude. Préparer un fichier ne prouve ni son envoi ni sa réception. Huit restitutions maximum ; elles comptent dans la limite globale du coffre.</p><ul class="records">{#each workspace.piaPublications as p}<li><div class="grow"><strong>{p.recipient}</strong><p>{p.createdAt} · {p.sourceLabel}</p></div><button class="secondary" disabled={busy} onclick={() => onDownload(p.id)}>Télécharger cette AIPD</button><button class="secondary" disabled={busy} onclick={() => onDownload(p.id, "pdf")}><Icon name="print" />Exporter en PDF</button></li>{/each}</ul></section>

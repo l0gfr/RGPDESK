@@ -11,7 +11,7 @@
   let { notes = $bindable(), questions, prefix, documents = [], legitimateInterest = false, guide, edition = REVIEW_EDITION }: { guide?: MethodHintKind; documents?: EvidenceReference[]; notes: ReviewNote[]; questions: readonly ReviewQuestion[]; prefix: string; legitimateInterest?: boolean; edition?: string } = $props();
 </script>
 <div class="review-notebook">
-  <p class="method-caption">{edition}. Vos appréciations restent à motiver, même lorsqu’un justificatif est référencé.</p>
+  <p class="method-caption">{edition}.</p>
   {#each notes as note, index (note.questionId)}
     {@const question = questions.find((item) => item.id === note.questionId)!}
     <details class="analysis-question" open={index === 0}>
@@ -22,12 +22,12 @@
         <a class="method-source" href={question.source} target="_blank" rel="noopener noreferrer">{question.reference}<span>{question.nature} · {edition.includes("23 septembre") ? "source consultée le 23 septembre 2026" : "source consultée le 22 septembre 2026"}</span></a>
         {#if legitimateInterest && note.questionId === "lawfulness"}<LegitimateInterestGuide />{/if}
         {#if guide}<MethodHints kind={guide} questionId={note.questionId} />{/if}
-        <KnowledgeField label={`${prefix} ${index + 1} · Faits recueillis`} bind:value={note.facts} hint="Ajoutez seulement les faits utiles à cette question qui ne figurent pas déjà dans le contexte. Distinguez ce qui est observé, déclaré ou à vérifier." />
+        <KnowledgeField label={`${prefix} ${index + 1} · Faits recueillis`} bind:value={note.facts} hint="Complétez le contexte sans le recopier. Distinguez les faits observés, déclarés ou à vérifier." />
         <EvidenceCitations bind:citations={note.citations} {documents} prefix={`${prefix} ${index + 1}`} />
         <KnowledgeField label={`${prefix} ${index + 1} · Éléments de preuve et références`} bind:value={note.evidence} hint="Référence précise, version, date, clause ou passage utile. Conservez les fichiers dans votre organisation." />
-        <KnowledgeField label={`${prefix} ${index + 1} · Objections et incertitudes`} bind:value={note.objections} hint="Consignez aussi ce qui contredit l’hypothèse et les réponses que vous n’avez pas encore." />
+        <KnowledgeField label={`${prefix} ${index + 1} · Objections et incertitudes`} bind:value={note.objections} hint="Arguments contraires et réponses manquantes." />
         <KnowledgeField label={`${prefix} ${index + 1} · Appréciation motivée`} bind:value={note.assessment} hint="Votre examen, sa portée et ses réserves. Si le point ne s’applique pas, expliquez pourquoi." />
-        <KnowledgeField label={`${prefix} ${index + 1} · Correctifs et suites`} bind:value={note.followUp} hint="Notez les mesures ou informations attendues, puis affectez les suites dans Actions & décisions après enregistrement." />
+        <KnowledgeField label={`${prefix} ${index + 1} · Correctifs et suites`} bind:value={note.followUp} hint="Mesures ou informations attendues, à suivre dans Actions & décisions." />
       </div>
     </details>
   {/each}

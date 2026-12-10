@@ -30,7 +30,7 @@
   onDestroy(() => { generation++; });
 </script>
 <section class="panel">
-  <div class="section-heading"><div><p class="eyebrow">Acquisition locale</p><h2>Un registre, même à partir d’un tableur.</h2></div><span class="icon-tile"><Icon name="import" size={26} /></span></div>
+  <div class="section-heading"><div><h2>Choisir le fichier CSV</h2></div><span class="icon-tile"><Icon name="import" size={26} /></span></div>
   <p class="help">CSV uniquement. Chaque import ajoute de nouvelles fiches, même si leur nom existe déjà. Les cellules restent du texte ; aucune formule n’est exécutée. Le fichier brut et son nom ne sont pas conservés.</p>
   <fieldset disabled={busy || reading}>
     <div class="grid-two"><label class="field">Encodage<select aria-label="Encodage" bind:value={encoding} onchange={reset}><option value="utf-8">UTF-8 (strict)</option><option value="windows-1252">Windows-1252</option></select></label><label class="field">Séparateur<select aria-label="Séparateur" bind:value={delimiter} onchange={reset}><option value=";">Point-virgule</option><option value=",">Virgule</option><option value={"\t"}>Tabulation</option></select></label></div>

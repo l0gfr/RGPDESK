@@ -11,9 +11,9 @@
 </script>
 
 <section class="panel activity-starter" aria-labelledby="starter-title">
-  <p class="eyebrow">Un point de départ pour votre entretien</p>
+
   <h2 id="starter-title">Quelle activité souhaitez-vous décrire ?</h2>
-  <p>Partez d’une activité que vous connaissez. Ces trames vous aident à préparer les questions ; vous remplirez la fiche avec les réponses de votre organisation.</p>
+  <p>Choisissez une trame d’entretien ou créez directement une fiche libre.</p>
   <label class="field catalogue-filter">Trouver une activité<input type="search" bind:value={filter} maxlength="160" autocomplete="off" placeholder="RH, fournisseurs, sécurité…" /></label>
   <p class="help" role="status">{visible.length} trame(s) disponible(s). Vous pouvez aussi partir d’une fiche libre.</p>
   <div class="starter-grid" role="group" aria-label="Points de départ métier">
@@ -24,7 +24,7 @@
   {#if selected}
     <div class="interview-card"><h3>{selected.question}</h3><InterviewPlaybook example={selected} /></div>
   {/if}
-  <div class="role-choice"><h3>Quel est le rôle de votre organisme pour cette activité ?</h3><p>Le rôle peut changer d’une activité à l’autre. Choisissez-le après examen ; il détermine les rubriques de la fiche.</p>
+  <div class="role-choice"><h3>Quel est le rôle de votre organisme pour cette activité ?</h3><p>Choisissez le rôle pour cette activité : il détermine les rubriques de la fiche.</p>
     <div class="grid-two">
       <div><h4>Vous déterminez pourquoi et comment les données sont traitées</h4><p>Votre organisme agit comme responsable de traitement, seul ou avec d’autres.</p><button disabled={busy} onclick={() => onStart("controller", selected ?? undefined)}>Créer une fiche responsable</button></div>
       <div><h4>Vous traitez les données pour le compte d’un client</h4><p>Votre organisme agit comme sous-traitant dans le cadre des instructions du responsable.</p><button class="secondary" disabled={busy} onclick={() => onStart("processor", selected ?? undefined)}>Créer une fiche sous-traitante</button></div>

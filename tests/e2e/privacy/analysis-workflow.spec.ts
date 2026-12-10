@@ -9,7 +9,7 @@ async function create(page: Page) {
   await page.getByLabel("Confirmer la phrase secrète", { exact: true }).fill(phrase);
   await page.getByLabel("Je comprends qu’une phrase perdue").check();
   await page.getByRole("button", { name: "Créer le coffre chiffré", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Votre mission");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ma mission");
   await page.getByRole("button", { name: "Registre", exact: true }).click();
   await page.getByRole("button", { name: "Ajouter une activité responsable", exact: true }).click();
   await page.getByLabel("Nom de l’activité", { exact: true }).fill("Recrutement fictif");
@@ -26,7 +26,7 @@ test("declared flows, analysis and clause notes stay private, encrypted and usab
   const requests: string[] = []; page.on("request", (request) => requests.push(request.url()));
   await page.getByRole("button", { name: "Modifier Recrutement fictif", exact: true }).click();
   await page.getByRole("navigation", { name: "Étapes de la fiche", exact: true }).getByRole("button").nth(2).click();
-  await expect(page.getByRole("heading", { name: "Un groupe, son parcours, ses limites.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Groupes de données et flux", exact: true })).toBeVisible();
   await page.getByText("Descriptions générales et flux déjà saisis", { exact: true }).click();
   await page.getByRole("button", { name: "Ajouter un flux", exact: true }).click();
   await page.getByLabel("Flux 1 · Origine", { exact: true }).fill('PRIVATE_FLOW_<img src=x onerror="alert(1)">');
@@ -41,7 +41,7 @@ test("declared flows, analysis and clause notes stay private, encrypted and usab
   await expect(page.locator(".flow-editor .analysis-question")).toHaveCount(1);
   await expect(page.getByLabel("Flux 1 · Origine", { exact: true })).toHaveValue('PRIVATE_FLOW_<img src=x onerror="alert(1)">');
   await page.getByRole("button", { name: "L’analyse", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Examiner les exigences RGPD de cette activité.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Analyse RGPD du traitement", exact: true })).toBeVisible();
   const lawfulness = page.locator(".review-notebook > .analysis-question").nth(1);
   await lawfulness.locator("summary").first().click();
   await lawfulness.getByText("Examiner l’intérêt légitime, si vous envisagez ce fondement", { exact: true }).click();

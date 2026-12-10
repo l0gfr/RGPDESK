@@ -12,8 +12,8 @@
   }
 </script>
 <section class="data-groups" aria-label="Groupes de données et parcours">
-  <header class="section-heading"><div><p class="eyebrow">Données · usages · circulation</p><h3>Un groupe, son parcours, ses limites.</h3></div><Icon name="flows" size={32} /></header>
-  <p>Regroupez les catégories qui suivent les mêmes règles. D1, D2… sont vos repères dans ce seul ensemble de traitement. Reliez chaque groupe aux sous-finalités concernées, puis décrivez son parcours ici.</p>
+  <header class="section-heading"><div><h3>Groupes de données et flux</h3></div><Icon name="flows" size={32} /></header>
+  <p>Regroupez les données qui suivent les mêmes règles (D1, D2…), puis reliez leurs sous-finalités et leurs flux.</p>
   <p class="help">Un même groupe peut suivre plusieurs parcours, avec des usages et destinataires distincts. Séparez les catégories soumises à des règles de conservation différentes. Les champs vides restent des questions ouvertes. Ne saisissez aucune donnée individuelle.</p>
   {#each activity.dataGroups ?? [] as group (group.id)}
     {@const points = dataGroupOpenPoints(activity, group)}
