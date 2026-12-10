@@ -195,6 +195,23 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         started = time.monotonic()
         activate(*values)
+        helper = '/usr/local/sbin/zen-retain-verified-package'
+        if os.access(helper, os.X_OK):
+            try:
+                commit, digest, previous, _ = values
+                public = json.loads(run(['/usr/bin/curl', '--disable', '--proto', '=https',
+                                         '--fail', '--silent', '--show-error', '--max-time', '15',
+                                         '--max-filesize', '65536',
+                                         'https://rgpdesk.fr/release.json?sha=' + commit], timeout=18))
+                if public.get('commit') != commit or public.get('dirtyWorktree') is not False:
+                    raise ValueError('Le SHA HTTPS ne correspond pas au déploiement')
+                package = INCOMING_ROOT / ('rgpdesk-' + commit) / 'rgpdesk-release.zip'
+                subprocess.run([helper, 'rgpdesk', commit, previous, str(package), digest],
+                               check=True, timeout=90)
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                print('RGPDESK actif. Rétention reportée : ' + str(error), flush=True)
+        else:
+            print('RGPDESK actif. Lanceur de rétention absent.', flush=True)
         print('Activation et verification locale : ' + str(round(time.monotonic() - started, 1)) + ' s.', flush=True)
     backup_status()
     print('Verification HTTPS externe encore requise.', flush=True)
