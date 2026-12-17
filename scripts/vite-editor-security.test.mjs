@@ -12,6 +12,7 @@ const webRequire = createRequire(new URL("../apps/web/package.json", import.meta
 const consumers = [
   ["root", rootRequire],
   ["Astro", createRequire(webRequire.resolve("astro/package.json"))],
+  ["Svelte integration", createRequire(webRequire.resolve("@astrojs/svelte"))],
   ["Vitest", createRequire(rootRequire.resolve("vitest/package.json"))],
 ];
 const bundles = new Map();
@@ -19,8 +20,10 @@ const bundles = new Map();
 for (const [consumer, require] of consumers) {
   const manifestPath = require.resolve("vite/package.json");
   const manifest = JSON.parse(readBoundedRegularFile(manifestPath, 100_000).toString("utf8"));
-  test(`${consumer} resolves patched Vite 8.3.5`, () => {
-    assert.equal(manifest.version, "8.3.5");
+  test(`${consumer} resolves patched Vite and Rolldown (GHSA-p4f5-76q4-ffq7)`, () => {
+    assert.equal(manifest.version, "8.3.7");
+    const rolldownPath = createRequire(manifestPath).resolve("rolldown/package.json");
+    assert.equal(JSON.parse(readBoundedRegularFile(rolldownPath, 100_000).toString("utf8")).version, "1.2.19");
   });
   if (!bundles.has(manifestPath)) bundles.set(manifestPath, manifest.version);
 }
@@ -40,7 +43,8 @@ function readBundle(packagePath) {
 
 function moduleBody(source, name, optional = false) {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const region = new RegExp(`//#region [^\\n]*/launch-editor/${escaped}\\r?\\n([\\s\\S]*?)//#endregion`, "g");
+  // Vite 8.3.7 uses plain source comments instead of #region markers.
+  const region = new RegExp(String.raw`^//(?:#region)? [^\r\n]*/launch-editor/${escaped}\r?\n(var require_[\w$]+ = [^\r\n]*__commonJSMin\([^\r\n]*\r?\n[\s\S]*?^\}\)\);)`, "gm");
   const matches = [...source.matchAll(region)];
   if (optional && matches.length === 0) return null;
   assert.equal(matches.length, 1, `Expected one bundled launch-editor/${name}`);
