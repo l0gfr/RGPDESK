@@ -7,6 +7,8 @@ import test from "node:test";
 const webRequire = createRequire(new URL("../apps/web/package.json", import.meta.url));
 const astroRequire = createRequire(webRequire.resolve("astro/package.json"));
 const postcssRequire = createRequire(astroRequire.resolve("postcss/package.json"));
+const svgoRequire = createRequire(astroRequire.resolve("svgo"));
+const selectRequire = createRequire(svgoRequire.resolve("css-select"));
 const { SourceMapConsumer, SourceNode } = postcssRequire("source-map-js");
 const toml = astroRequire("smol-toml");
 
@@ -67,6 +69,15 @@ test("Astro's TOML parser preserves ordinary keys, tables and error handling", (
   assert.deepEqual(toml.parse(toml.stringify(toml.parse(source))), toml.parse(source));
   assert.throws(() => toml.parse("duplicate = 1\nduplicate = 2\n"));
   assert.throws(() => toml.parse('name = "unterminated\n'));
+});
+
+test("Astro SVG optimization uses patched domutils and preserves nested style selectors", () => {
+  const entry = selectRequire.resolve("domutils");
+  const manifest = JSON.parse(readFileSync(join(dirname(entry), "../package.json"), "utf8"));
+  assert.ok(atLeast(manifest.version, "4.1.0"), `Unexpected domutils version: ${manifest.version}`);
+  const { optimize } = astroRequire("svgo");
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg"><style>g&gt;path.icon{fill:red}</style><g><path class="icon" d="M0 0h8v8H0z"/></g></svg>';
+  assert.match(optimize(svg).data, /style="fill:red"/);
 });
 
 test("Sharp loads the corrected SVG decoder and renders controlled geometry", async () => {
